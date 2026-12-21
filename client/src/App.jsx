@@ -1,18 +1,32 @@
+import { Routes, Route } from 'react-router-dom'
+
+import MainLayout from './layouts/MainLayout'
+
+import Home from './pages/Home'
+import Properties from './pages/Properties'
+import About from './pages/About'
+import Login from './pages/Login'
+import NotFound from './pages/NotFound'
+
 function App() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50">
-      <h1 className="text-5xl font-bold text-emerald-600">
-        HomeHunt
-      </h1>
+    <Routes>
 
-      <p className="mt-4 text-lg text-slate-600">
-        Find your perfect place to call home.
-      </p>
+      <Route path="/" element={<MainLayout />}>
 
-      <button className="mt-6 rounded-lg bg-emerald-600 px-6 py-3 text-white hover:bg-emerald-700">
-        Explore Properties
-      </button>
-    </div>
+        <Route index element={<Home />} />
+
+        <Route path="properties" element={<Properties />} />
+
+        <Route path="about" element={<About />} />
+
+        <Route path="login" element={<Login />} />
+
+        <Route path="*" element={<NotFound />} />
+
+      </Route>
+
+    </Routes>
   )
 }
 
