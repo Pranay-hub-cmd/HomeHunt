@@ -1,7 +1,14 @@
-import { Search, SlidersHorizontal } from 'lucide-react'
+import {
+  Search,
+  SlidersHorizontal,
+  ChevronDown,
+  ChevronUp
+} from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { useState } from 'react'
+import AdvancedFilters from '@/components/property/AdvancedFilters'
 
 const purposes = [
   { label: 'All Properties', value: 'all' },
@@ -23,8 +30,13 @@ function PropertyToolbar({
   purpose,
   onPurposeChange,
   propertyType,
-  onPropertyTypeChange
+  onPropertyTypeChange,
+  advancedFilters,
+  onAdvancedFilterChange,
+  onResetAdvancedFilters
 }) {
+
+  const [showFilters, setShowFilters] = useState(false)
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-4 md:p-6 shadow-sm">
 
@@ -50,14 +62,21 @@ function PropertyToolbar({
         </div>
 
         <Button
-          type="button"
-          disabled
-          title="Advanced filters coming soon"
-          className="h-12 px-6 bg-emerald-600 hover:bg-emerald-700 text-white"
-        >
-          <SlidersHorizontal size={18} />
-          Filters
-        </Button>
+  type="button"
+  aria-expanded={showFilters}
+  aria-controls="advanced-filters-panel"
+  onClick={() => setShowFilters(prev => !prev)}
+  className="h-12 px-6 bg-emerald-600 hover:bg-emerald-700 text-white"
+>
+  <SlidersHorizontal size={18} />
+
+  Filters
+
+  {showFilters
+    ? <ChevronUp size={16} />
+    : <ChevronDown size={16} />
+  }
+</Button>
 
       </div>
 
@@ -83,6 +102,16 @@ function PropertyToolbar({
               {item.label}
             </button>
           ))}
+          {showFilters && (
+  <div id="advanced-filters-panel">
+    <AdvancedFilters
+      purpose={purpose}
+      filters={advancedFilters}
+      onFilterChange={onAdvancedFilterChange}
+      onReset={onResetAdvancedFilters}
+    />
+  </div>
+)}
 
         </div>
 
